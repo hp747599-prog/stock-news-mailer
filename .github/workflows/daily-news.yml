@@ -1,0 +1,31 @@
+name: 每日股市新闻
+
+on:
+  schedule:
+    # 北京时间 8:30 = UTC 00:30
+    - cron: "30 0 * * *"
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install requests feedparser python-dotenv Jinja2 deep-translator
+
+      - name: 抓取新闻并发送邮件
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          RECIPIENT: ${{ secrets.RECIPIENT }}
+        run: python -m stock_news_mailer.main

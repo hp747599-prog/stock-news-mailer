@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日股市新闻</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:20px 0;">
+<tr><td align="center">
+<table width="700" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+
+  <!-- Header -->
+  <tr>
+    <td style="background:#1a1a2e;padding:28px 32px;text-align:center;">
+      <div style="font-size:24px;font-weight:700;color:#fff;letter-spacing:1px;">每日全球股市新闻</div>
+      <div style="font-size:14px;color:#a0a0b0;margin-top:6px;">{{ date }}</div>
+    </td>
+  </tr>
+
+  <!-- Two columns -->
+  <tr>
+    <td style="padding:24px 28px;">
+      <table width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+
+      <!-- Chinese -->
+      <td width="48%" valign="top">
+        <div style="font-size:18px;font-weight:700;color:#c41e3a;border-bottom:2px solid #c41e3a;padding-bottom:6px;margin-bottom:12px;">中文财经</div>
+        {% if zh_news %}
+          {% for item in zh_news %}
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;background:#fafafa;border-radius:6px;border-left:3px solid #c41e3a;">
+            <tr><td style="padding:10px 12px;">
+              <span style="font-size:10px;color:#fff;background:#c41e3a;padding:1px 6px;border-radius:3px;margin-right:6px;">{{ item.source.label }}</span>
+              <a href="{{ item.url }}" target="_blank" style="font-size:14px;font-weight:600;color:#222;text-decoration:none;line-height:1.5;">{{ item.title }}</a>
+              {% if item.summary %}
+              <div style="font-size:12px;color:#666;margin-top:4px;line-height:1.4;">{{ item.summary[:120] }}{% if item.summary|length > 120 %}...{% endif %}</div>
+              {% endif %}
+              {% if item.published %}
+              <div style="font-size:11px;color:#999;margin-top:3px;">{{ item.published.strftime('%H:%M') }}</div>
+              {% endif %}
+            </td></tr>
+          </table>
+          {% endfor %}
+        {% else %}
+          <div style="color:#999;font-size:13px;text-align:center;padding:20px;">暂无中文新闻</div>
+        {% endif %}
+      </td>
+
+      <!-- Spacer -->
+      <td width="4%">&nbsp;</td>
+
+      <!-- English translated -->
+      <td width="48%" valign="top">
+        <div style="font-size:18px;font-weight:700;color:#1a56db;border-bottom:2px solid #1a56db;padding-bottom:6px;margin-bottom:12px;">海外财经（翻译）</div>
+        {% if en_news %}
+          {% for item in en_news %}
+          <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:14px;background:#fafafa;border-radius:6px;border-left:3px solid #1a56db;">
+            <tr><td style="padding:10px 12px;">
+              <span style="font-size:10px;color:#fff;background:#1a56db;padding:1px 6px;border-radius:3px;margin-right:6px;">{{ item.source.label }}</span>
+              <a href="{{ item.url }}" target="_blank" style="font-size:14px;font-weight:600;color:#222;text-decoration:none;line-height:1.5;">{{ item.title }}</a>
+              {% if item.summary %}
+              <div style="font-size:12px;color:#666;margin-top:4px;line-height:1.4;">{{ item.summary[:120] }}{% if item.summary|length > 120 %}...{% endif %}</div>
+              {% endif %}
+              {% if item.published %}
+              <div style="font-size:11px;color:#999;margin-top:3px;">{{ item.published.strftime('%H:%M') }}</div>
+              {% endif %}
+            </td></tr>
+          </table>
+          {% endfor %}
+        {% else %}
+          <div style="color:#999;font-size:13px;text-align:center;padding:20px;">暂无海外新闻</div>
+        {% endif %}
+      </td>
+
+      </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- Footer -->
+  <tr>
+    <td style="background:#f8f8f8;padding:16px 32px;text-align:center;border-top:1px solid #eee;">
+      <div style="font-size:12px;color:#999;">
+        数据来源: {{ source_stats }}<br>
+        共 {{ total_count }} 条新闻 &nbsp;|&nbsp; 生成时间 {{ generated_at }}
+      </div>
+      {% if errors %}
+      <div style="font-size:11px;color:#e53e3e;margin-top:6px;">
+        警告: {{ errors | join(', ') }}
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
