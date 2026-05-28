@@ -4,6 +4,8 @@ on:
   schedule:
     # 北京时间 8:30 = UTC 00:30
     - cron: "30 0 * * *"
+    # 备份：北京时间 8:45 = UTC 00:45，防止主时间点被 GitHub 跳过
+    - cron: "45 0 * * *"
   workflow_dispatch:  # 允许手动触发
 
 jobs:

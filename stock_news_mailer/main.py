@@ -6,6 +6,7 @@ from .config import Config
 from .dedup import deduplicate
 from .fetcher.cls_fetcher import ClsFetcher
 from .fetcher.english_rss_fetcher import EnglishRSSFetcher
+from .fetcher.netease_fetcher import NeteaseFetcher
 from .fetcher.sina_fetcher import SinaFetcher
 from .fetcher.wallstreetcn_fetcher import WallstreetcnFetcher
 from .format_mail import render_email
@@ -27,6 +28,7 @@ def main():
     fetchers = [
         SinaFetcher(),
         WallstreetcnFetcher(),
+        NeteaseFetcher(),
         ClsFetcher(),
         EnglishRSSFetcher(),
     ]

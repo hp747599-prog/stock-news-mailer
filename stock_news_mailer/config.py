@@ -36,8 +36,10 @@ class Config:
         "hk_stock": 2515,
     }
 
-    WALLSTREETCN_RSS = "https://wallstreetcn.com/rss"
-    CLS_TELEGRAPH = "https://www.cls.cn/api/telegraph/list"
+    WALLSTREETCN_LIVE_API = "https://api-one.wallstcn.com/apiv1/content/lives"
+    NETEASE_FINANCE_JSON = "http://money.163.com/special/00251G8F/news_json.js"
+    # CLS 电报 API 已失效 (2026-05)，暂不可用
+    # CLS_TELEGRAPH = "https://www.cls.cn/api/telegraph/list"
 
     RSS_FEEDS = {
         "CNBC": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",

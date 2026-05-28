@@ -11,7 +11,7 @@ class Lang(Enum):
 class Source(Enum):
     SINA = ("新浪财经", Lang.ZH)
     WALLSTREETCN = ("华尔街见闻", Lang.ZH)
-    CLS = ("财联社", Lang.ZH)
+    NETEASE = ("网易财经", Lang.ZH)
     CNBC = ("CNBC", Lang.EN)
     MARKETWATCH = ("MarketWatch", Lang.EN)
     YAHOO = ("Yahoo Finance", Lang.EN)
