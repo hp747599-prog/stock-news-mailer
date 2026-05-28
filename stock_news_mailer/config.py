@@ -42,7 +42,10 @@ class Config:
     # CLS_TELEGRAPH = "https://www.cls.cn/api/telegraph/list"
 
     RSS_FEEDS = {
-        "CNBC": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+        "CNBC Top News": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+        "CNBC Finance": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000564",
+        "CNBC Economy": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147",
+        "CNBC Tech": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000415",
         "MarketWatch": "https://feeds.marketwatch.com/marketwatch/topstories/",
         "Yahoo Finance": "https://finance.yahoo.com/news/rssindex",
     }

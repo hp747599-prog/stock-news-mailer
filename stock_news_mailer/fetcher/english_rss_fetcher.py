@@ -15,14 +15,17 @@ logger = logging.getLogger(__name__)
 
 class EnglishRSSFetcher(BaseFetcher):
     SOURCE_MAP = {
-        "CNBC": Source.CNBC,
+        "CNBC Top News": Source.CNBC,
+        "CNBC Finance": Source.CNBC,
+        "CNBC Economy": Source.CNBC,
+        "CNBC Tech": Source.CNBC,
         "MarketWatch": Source.MARKETWATCH,
         "Yahoo Finance": Source.YAHOO,
     }
 
     def fetch(self) -> list[NewsItem]:
         items: list[NewsItem] = []
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             futures = {
                 pool.submit(self._fetch_one, name, url): name
                 for name, url in Config.RSS_FEEDS.items()
