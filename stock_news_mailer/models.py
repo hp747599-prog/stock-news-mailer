@@ -9,7 +9,7 @@ class Lang(Enum):
 
 
 class Source(Enum):
-    SINA = ("新浪财经", Lang.ZH)
+    TONGHUASHUN = ("同花顺", Lang.ZH)
     WALLSTREETCN = ("华尔街见闻", Lang.ZH)
     NETEASE = ("网易财经", Lang.ZH)
     CNBC = ("CNBC", Lang.EN)

@@ -7,7 +7,7 @@ from .dedup import deduplicate
 from .fetcher.cls_fetcher import ClsFetcher
 from .fetcher.english_rss_fetcher import EnglishRSSFetcher
 from .fetcher.netease_fetcher import NeteaseFetcher
-from .fetcher.sina_fetcher import SinaFetcher
+from .fetcher.tonghuashun_fetcher import TonghuashunFetcher
 from .fetcher.wallstreetcn_fetcher import WallstreetcnFetcher
 from .format_mail import render_email
 from .mailer import send_email
@@ -26,7 +26,7 @@ def main():
     logger.info("开始抓取股市新闻...")
 
     fetchers = [
-        SinaFetcher(),
+        TonghuashunFetcher(),
         WallstreetcnFetcher(),
         NeteaseFetcher(),
         ClsFetcher(),

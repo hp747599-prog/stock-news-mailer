@@ -25,16 +25,11 @@ class Config:
     MAX_NEWS_PER_SOURCE = 15
     DEDUP_SIMILARITY_THRESHOLD = 0.70
 
-    SINA_FINANCE_API = (
-        "https://feed.mix.sina.com.cn/api/roll/get"
-        "?pageid=153&lid={lid}&k=&num={num}&page=1"
-    )
-    SINA_LIDS = {
-        "domestic": 2510,
-        "us_stock": 2512,
-        "a_stock": 2513,
-        "hk_stock": 2515,
-    }
+    # 新浪财经 API 已废弃 (2026-05)，返回一年前的旧数据
+    # SINA_FINANCE_API = "https://feed.mix.sina.com.cn/api/roll/get?..."
+    # SINA_LIDS = {...}
+
+    TONGHUASHUN_API = "https://news.10jqka.com.cn/tapp/news/push/stock/"
 
     WALLSTREETCN_LIVE_API = "https://api-one.wallstcn.com/apiv1/content/lives"
     NETEASE_FINANCE_JSON = "http://money.163.com/special/00251G8F/news_json.js"
